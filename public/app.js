@@ -28,15 +28,15 @@ const state = {
 };
 
 /* ---------- 닉네임 / 이름 ---------- */
-const PRESET_NICKS = ['정유진', '안은빈'];
+const PRESET_NICKS = ['이바다', '김솔지', '안은빈'];
 let nickChoice = null;
 
 function applyIdentity(name, display) {
   state.nickname = name;
   state.myName = display || '';
   state.admin = name.toLowerCase().includes('admin');
-  localStorage.setItem('norju_nickname', name);
-  localStorage.setItem('norju_myname', state.myName);
+  localStorage.setItem('basu_nickname', name);
+  localStorage.setItem('basu_myname', state.myName);
   const shown = state.myName ? `${state.myName} (${name})` : name;
   $('#who').textContent = state.admin ? `${shown} · 관리자` : shown;
   $('#who').classList.toggle('admin', state.admin);
@@ -474,9 +474,10 @@ $('#form-card').addEventListener('submit', async (e) => {
 
 /* ---------- 시작 ---------- */
 (function init() {
-  const saved = localStorage.getItem('norju_nickname');
-  const savedName = localStorage.getItem('norju_myname') || '';
+  const saved = localStorage.getItem('basu_nickname');
+  const savedName = localStorage.getItem('basu_myname') || '';
   if (saved) applyIdentity(saved, savedName); else askNickname();
   switchView('scatter');
   loadStats();
 })();
+
